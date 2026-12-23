@@ -1,0 +1,1175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture Studio</title>
+<style>
+*{box-sizing:border-box} :root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#192a3a;background:#f0f4f8;font-size:14px;--line:#dce4ec;--blue:#285fce;--nav:#142434}
+body{margin:0;height:100vh;display:flex;flex-direction:column;overflow:hidden}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid #d7e0e8;background:#fff;border-radius:7px;color:#253849;padding:8px 11px;white-space:nowrap}button:hover{background:#eef4fe;border-color:#b5ccf5}button:disabled{opacity:.42;cursor:default}button.primary,button.active{color:#fff;background:#285fce;border-color:#285fce}button.danger{color:#b63543}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #5288f3;outline-offset:2px}
+header{height:auto;min-height:66px;display:flex;align-items:center;gap:14px;background:var(--nav);color:white;padding:13px 18px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:700;letter-spacing:-.5px}.brandmark{width:34px;height:34px;border-radius:9px;background:#386bd7;display:grid;place-items:center;color:white;font-size:22px}.titlewrap{display:flex;align-items:center;gap:8px;margin-right:auto}.project-title{min-width:120px;width:190px;border:1px solid #45576a;background:#1d3042;color:white;padding:8px 10px;border-radius:7px}.header-actions{display:flex;flex-wrap:wrap;gap:7px}.header-actions button{border-color:#45576a;background:#24394c;color:#f2f6fb}.header-actions button:hover{background:#36516a}.header-actions button.primary{background:#356edc;border-color:#356edc}
+.workspace{display:grid;grid-template-columns:234px minmax(0,1fr) 245px;flex:1;min-height:0}.left,.right{background:white;overflow:auto;padding:16px 13px}.left{border-right:1px solid var(--line)}.right{border-left:1px solid var(--line)}h2{font-size:15px;margin:0 0 13px}h3{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#63758a;margin:22px 0 9px}.search{border:1px solid var(--line);border-radius:7px;padding:9px;width:100%;margin-bottom:5px}.palette-group{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tile{padding:9px 4px;min-height:65px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;white-space:normal;font-size:12px;background:#f8fafc;border-color:#e0e7ef}.tile .ico{font-size:24px;line-height:1.16}.tile:hover{background:#e9f1ff}.category{margin:8px 0;border-bottom:1px solid #e4eaf1;padding-bottom:8px}.category summary{cursor:pointer;font-weight:600;font-size:12px;line-height:1.5;padding:9px 3px;display:flex;justify-content:space-between;gap:5px;list-style:none}.category summary::-webkit-details-marker{display:none}.category summary:before{content:"▸";color:#64758a;flex-shrink:0}.category[open] summary:before{content:"▾"}.category summary span:first-of-type{flex:1}.category summary small{color:#78899b;font-weight:400}.tile{overflow-wrap:anywhere}.sectiontitle{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}.sectiontitle small{font-size:11px;color:#748398}.center{min-width:0;display:flex;flex-direction:column;overflow:hidden}.toolbar{display:flex;gap:6px;align-items:center;padding:10px;background:white;border-bottom:1px solid var(--line);flex-wrap:wrap}.toolbar button{padding:7px 10px}.sep{width:1px;height:25px;background:var(--line);margin:0 3px}.grow{flex:1}.view{flex:1;overflow:auto;position:relative;background:#edf2f7;overscroll-behavior:contain}.artboard{position:relative;transform-origin:0 0}.board{display:block;background-color:#f7f9fc;background-image:radial-gradient(#cbd7e3 1px,transparent 1px);background-size:20px 20px;touch-action:none;user-select:none;cursor:default}.board.connecting{cursor:crosshair}.node{cursor:grab}.node:active{cursor:grabbing}.node .nodebg{fill:#fff;stroke:#c3cfdb;stroke-width:1.4;filter:url(#shadow)}.node.selected .nodebg{stroke:#2864d5;stroke-width:2.5}.node:hover .nodebg{stroke:#6c9bf0}.node text{fill:#24374a;pointer-events:none}.edge{cursor:pointer}.edge .visible{fill:none;stroke:#677e93;stroke-width:2;marker-end:url(#arrow)}.edge.selected .visible{stroke:#2864d5;stroke-width:3;marker-end:url(#arrowSelected)}.edge .hit{fill:none;stroke:transparent;stroke-width:17;pointer-events:stroke}.edge-label{font-size:12px;paint-order:stroke;stroke:#f7f9fc;stroke-width:6px;stroke-linejoin:round;fill:#42576b;pointer-events:none}.status{padding:8px 12px;background:white;border-top:1px solid var(--line);font-size:12px;color:#596a7d;display:flex;gap:10px;justify-content:space-between;min-height:33px}.field{display:block;margin:0 0 13px;font-size:12px;color:#5b6e82}.field input,.field select,.field textarea{display:block;margin-top:5px;width:100%;padding:8px 9px;border:1px solid #d8e1e9;border-radius:6px;color:#233747;background:white}.field textarea{resize:vertical}.hint{color:#6a7d90;font-size:12px;line-height:1.55}.props-empty{padding:16px 0;line-height:1.7;color:#6a7d90}.right .row{display:flex;gap:7px;flex-wrap:wrap}.kind{display:inline-flex;align-items:center;gap:7px;background:#f0f5fa;border-radius:7px;padding:8px;margin-bottom:16px}.kind span{font-size:22px}.dialog{border:1px solid #cad6e2;border-radius:13px;box-shadow:0 20px 60px #14243435;width:min(680px,94vw);padding:22px}.dialog::backdrop{background:#14243488}.dialog h2{font-size:20px}.dialog textarea{width:100%;height:240px;border:1px solid #ccd8e3;border-radius:7px;padding:12px;font-family:monospace;resize:vertical}.dialog .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}.dialog p{line-height:1.6;color:#526579}.modal-error{color:#b63543;font-size:13px;min-height:20px}.toast{position:fixed;bottom:48px;left:50%;transform:translateX(-50%);background:#142434;color:white;padding:11px 18px;border-radius:9px;box-shadow:0 5px 20px #0002;z-index:5;max-width:90vw;display:none}.swatches{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}.swatch{width:27px;height:27px;border:2px solid white;box-shadow:0 0 0 1px #bdcddd;border-radius:50%;padding:0}.swatch.active{box-shadow:0 0 0 2px #2864d5}.template{width:100%;margin-bottom:6px;text-align:left;background:#f8fafc}.file{display:none}.help{margin-top:18px;padding-top:13px;border-top:1px solid var(--line)}.danger:hover{background:#fcecef}
+@media(max-width:1000px){.workspace{grid-template-columns:180px minmax(0,1fr) 205px}.left,.right{padding:12px 9px}.brand{font-size:16px}.header-actions{gap:5px}.header-actions button{padding:7px}.titlewrap{margin-right:0}.project-title{width:150px}}
+@media(max-width:700px){body{height:auto;min-height:100vh;overflow:auto}.workspace{display:flex;flex-direction:column}.left{border:0;max-height:290px}.palette-group{grid-template-columns:repeat(4,1fr)}.right{border:0}.center{height:650px}.status{flex-wrap:wrap}.brand{width:100%}.header-actions{width:100%}.left h3{margin-top:12px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="brandmark">⌘</div>Architecture Studio</div><div class="titlewrap"><input aria-label="Project name" id="projectName" class="project-title" value="DevOps architecture"></div>
+<div class="header-actions"><button id="ai">✦ AI Import</button><button id="open">Open JSON</button><button id="save">Save JSON</button><button id="svgExport">SVG</button><button id="pngExport" class="primary">Export PNG</button></div>
+</header>
+<div class="workspace">
+<aside class="left"><div class="sectiontitle"><h2 style="margin:0">Components</h2><small>Click / drag</small></div><input id="search" class="search" placeholder="Search components" aria-label="Search components"><div id="palette"></div><h3>Custom components</h3><button id="custom" class="template">＋ Custom node</button><button id="imageNew" class="template">＋ Add image / logo</button><h3>Templates</h3><button class="template" data-template="devops">CI/CD + Monitoring</button><button class="template" data-template="web">Web service architecture</button><button class="template" data-template="voice">AI Voice Banking</button><button class="template" data-template="gcp">GCP Analytics</button><button class="template" data-template="microsoft">Microsoft Enterprise</button><button class="template" data-template="empty">Blank canvas</button></aside>
+<main class="center"><div class="toolbar"><button id="selectMode" class="active">↖ Select</button><button id="connectMode">↗ Connect</button><div class="sep"></div><button id="undo" aria-label="Undo">↶</button><button id="redo" aria-label="Redo">↷</button><button id="delete" class="danger">Delete</button><div class="grow"></div><button id="mermaid">Mermaid</button><button id="minus" aria-label="Zoom out">−</button><span id="zoomLabel">100%</span><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button></div>
+<div class="view" id="view"><div class="artboard" id="artboard"><svg xmlns="http://www.w3.org/2000/svg" id="board" class="board" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-label="Editable software architecture diagram"><defs><filter id="shadow" x="-15%" y="-20%" width="130%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#142434" flood-opacity=".08"/></filter><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#677e93"/></marker><marker id="arrowSelected" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2864d5"/></marker></defs><g id="edges"></g><g id="nodes"></g></svg></div></div>
+<div class="status"><span id="status" aria-live="polite">Select a component to edit.</span><span id="count"></span></div></main>
+<aside class="right"><h2>Properties</h2><div id="properties"></div><div class="help"><h2>Shortcuts</h2><div class="hint">V · Select<br>C · Connect mode<br>Delete · Delete<br>Ctrl/Cmd + Z · Undo<br>Ctrl/Cmd + Shift + Z · Redo<br>Ctrl/Cmd + V · Paste image</div></div></aside>
+</div>
+<input id="fileJSON" class="file" type="file" accept=".json,application/json"><input id="fileImage" class="file" type="file" accept="image/*">
+<dialog id="dialog" class="dialog"><h2 id="dialogTitle"></h2><p id="dialogDesc"></p><textarea id="dialogText" spellcheck="false" aria-label="Diagram code"></textarea><div class="modal-error" id="error"></div><div class="actions"><button id="promptCopy">Copy AI prompt</button><button id="dialogCopy">Copy</button><button id="closeDialog">Close</button><button id="applyDialog" class="primary">Import</button></div></dialog><div class="toast" id="toast" role="status"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const SVG='http://www.w3.org/2000/svg',W=1440,H=900,NW=166,NH=86;
+const catalog=[
+ [
+  "Core Infrastructure",
+  [
+   [
+    "👤",
+    "User"
+   ],
+   [
+    "🌐",
+    "Web Browser"
+   ],
+   [
+    "📱",
+    "Mobile App"
+   ],
+   [
+    "⚖️",
+    "Load Balancer"
+   ],
+   [
+    "🖥️",
+    "Server"
+   ],
+   [
+    "🗄️",
+    "Database"
+   ],
+   [
+    "📦",
+    "Object Storage"
+   ],
+   [
+    "📨",
+    "Message Queue"
+   ],
+   [
+    "🔌",
+    "API Gateway"
+   ],
+   [
+    "🔗",
+    "REST API"
+   ],
+   [
+    "🔐",
+    "OAuth 2.0"
+   ],
+   [
+    "🛡️",
+    "Firewall"
+   ],
+   [
+    "🌍",
+    "DNS"
+   ],
+   [
+    "🔑",
+    "Secrets Manager"
+   ],
+   [
+    "🔒",
+    "TLS / HTTPS"
+   ],
+   [
+    "⚙️",
+    "Background Worker"
+   ],
+   [
+    "⏱️",
+    "Scheduler"
+   ]
+  ]
+ ],
+ [
+  "AI & Agents",
+  [
+   [
+    "🤖",
+    "Grok AI Agent"
+   ],
+   [
+    "🎙️",
+    "Grok Voice Agent"
+   ],
+   [
+    "✳️",
+    "xAI API"
+   ],
+   [
+    "🤖",
+    "ChatGPT"
+   ],
+   [
+    "🧠",
+    "OpenAI API"
+   ],
+   [
+    "🤖",
+    "Claude"
+   ],
+   [
+    "✨",
+    "Anthropic API"
+   ],
+   [
+    "💎",
+    "Gemini"
+   ],
+   [
+    "🦙",
+    "Ollama"
+   ],
+   [
+    "🧩",
+    "LangChain"
+   ],
+   [
+    "🔀",
+    "LangGraph"
+   ],
+   [
+    "🔍",
+    "RAG Pipeline"
+   ],
+   [
+    "🧠",
+    "LLM"
+   ],
+   [
+    "📚",
+    "Vector Database"
+   ],
+   [
+    "🧬",
+    "Embeddings"
+   ],
+   [
+    "🛠️",
+    "Function Calling"
+   ],
+   [
+    "🔌",
+    "MCP Server"
+   ],
+   [
+    "🛡️",
+    "PII Guard"
+   ],
+   [
+    "🗃️",
+    "ChromaDB"
+   ],
+   [
+    "📊",
+    "Machine Learning Model"
+   ],
+   [
+    "📈",
+    "XGBoost"
+   ],
+   [
+    "📉",
+    "SHAP"
+   ]
+  ]
+ ],
+ [
+  "Voice & Messaging",
+  [
+   [
+    "☎️",
+    "Twilio"
+   ],
+   [
+    "📞",
+    "Twilio Programmable Voice"
+   ],
+   [
+    "💬",
+    "Twilio SMS"
+   ],
+   [
+    "🔁",
+    "Twilio Media Streams"
+   ],
+   [
+    "🧭",
+    "Twilio Studio"
+   ],
+   [
+    "📲",
+    "SIP Trunk"
+   ],
+   [
+    "🎙️",
+    "IVR"
+   ],
+   [
+    "👩‍💻",
+    "Contact Centre"
+   ],
+   [
+    "🗣️",
+    "Speech-to-Text"
+   ],
+   [
+    "🔊",
+    "Text-to-Speech"
+   ],
+   [
+    "📨",
+    "Webhook"
+   ],
+   [
+    "📧",
+    "Email Gateway"
+   ],
+   [
+    "💬",
+    "WhatsApp Business"
+   ],
+   [
+    "🎧",
+    "Call Recording"
+   ]
+  ]
+ ],
+ [
+  "Banking & Payments",
+  [
+   [
+    "🏦",
+    "TCS"
+   ],
+   [
+    "🏦",
+    "TCS BaNCS"
+   ],
+   [
+    "💳",
+    "Enfuce"
+   ],
+   [
+    "🏦",
+    "Core Banking"
+   ],
+   [
+    "💳",
+    "Card Processing"
+   ],
+   [
+    "🚫",
+    "Card Blocking API"
+   ],
+   [
+    "🔍",
+    "Member Verification"
+   ],
+   [
+    "💸",
+    "Faster Payments"
+   ],
+   [
+    "💷",
+    "BACS"
+   ],
+   [
+    "💳",
+    "Visa"
+   ],
+   [
+    "💳",
+    "Mastercard"
+   ],
+   [
+    "🏦",
+    "CU Online"
+   ],
+   [
+    "📋",
+    "Credit Risk Engine"
+   ],
+   [
+    "🧮",
+    "Loan Scoring API"
+   ],
+   [
+    "📥",
+    "Loan Application"
+   ],
+   [
+    "🔄",
+    "Reconciliation"
+   ],
+   [
+    "✅",
+    "KYC / AML"
+   ],
+   [
+    "🛡️",
+    "Fraud Detection"
+   ],
+   [
+    "🎫",
+    "Zendesk"
+   ],
+   [
+    "💼",
+    "CRM"
+   ],
+   [
+    "🧾",
+    "Audit Log"
+   ]
+  ]
+ ],
+ [
+  "Google Cloud (GCP)",
+  [
+   [
+    "☁️",
+    "Google Cloud Platform"
+   ],
+   [
+    "📊",
+    "BigQuery"
+   ],
+   [
+    "🪣",
+    "Cloud Storage"
+   ],
+   [
+    "🖥️",
+    "Compute Engine"
+   ],
+   [
+    "☸️",
+    "Google Kubernetes Engine (GKE)"
+   ],
+   [
+    "🚀",
+    "Cloud Run"
+   ],
+   [
+    "⚡",
+    "Cloud Run Functions"
+   ],
+   [
+    "📨",
+    "Pub/Sub"
+   ],
+   [
+    "🌊",
+    "Dataflow"
+   ],
+   [
+    "🐘",
+    "Dataproc"
+   ],
+   [
+    "🗄️",
+    "Cloud SQL"
+   ],
+   [
+    "🔥",
+    "Firestore"
+   ],
+   [
+    "🔴",
+    "Memorystore"
+   ],
+   [
+    "🧱",
+    "Spanner"
+   ],
+   [
+    "🤖",
+    "Vertex AI"
+   ],
+   [
+    "🔍",
+    "BigQuery ML"
+   ],
+   [
+    "🧭",
+    "Cloud Composer"
+   ],
+   [
+    "🌐",
+    "Cloud Load Balancing"
+   ],
+   [
+    "🔐",
+    "Cloud IAM"
+   ],
+   [
+    "🔑",
+    "Secret Manager"
+   ],
+   [
+    "📦",
+    "Artifact Registry"
+   ],
+   [
+    "⚙️",
+    "Cloud Build"
+   ],
+   [
+    "📈",
+    "Cloud Monitoring"
+   ],
+   [
+    "📋",
+    "Cloud Logging"
+   ],
+   [
+    "🌍",
+    "Cloud DNS"
+   ],
+   [
+    "🛡️",
+    "Cloud Armor"
+   ],
+   [
+    "🔒",
+    "Cloud KMS"
+   ],
+   [
+    "📚",
+    "Looker"
+   ]
+  ]
+ ],
+ [
+  "Microsoft Azure",
+  [
+   [
+    "☁️",
+    "Microsoft Azure"
+   ],
+   [
+    "🖥️",
+    "Azure Virtual Machines"
+   ],
+   [
+    "🌐",
+    "Azure App Service"
+   ],
+   [
+    "⚡",
+    "Azure Functions"
+   ],
+   [
+    "☸️",
+    "Azure Kubernetes Service (AKS)"
+   ],
+   [
+    "🐳",
+    "Azure Container Apps"
+   ],
+   [
+    "📦",
+    "Azure Container Registry"
+   ],
+   [
+    "🔌",
+    "Azure API Management"
+   ],
+   [
+    "⚖️",
+    "Azure Load Balancer"
+   ],
+   [
+    "🌍",
+    "Azure Front Door"
+   ],
+   [
+    "🛡️",
+    "Azure Application Gateway"
+   ],
+   [
+    "🗄️",
+    "Azure SQL Database"
+   ],
+   [
+    "🗄️",
+    "Azure SQL Managed Instance"
+   ],
+   [
+    "🌌",
+    "Azure Cosmos DB"
+   ],
+   [
+    "📦",
+    "Azure Blob Storage"
+   ],
+   [
+    "🪣",
+    "Azure Data Lake Storage"
+   ],
+   [
+    "📨",
+    "Azure Service Bus"
+   ],
+   [
+    "⚡",
+    "Azure Event Hubs"
+   ],
+   [
+    "🔔",
+    "Azure Event Grid"
+   ],
+   [
+    "🔴",
+    "Azure Managed Redis"
+   ],
+   [
+    "🔄",
+    "Azure Data Factory"
+   ],
+   [
+    "📊",
+    "Azure Synapse Analytics"
+   ],
+   [
+    "🧠",
+    "Azure Machine Learning"
+   ],
+   [
+    "🤖",
+    "Azure OpenAI Service"
+   ],
+   [
+    "🧠",
+    "Azure AI Search"
+   ],
+   [
+    "🎙️",
+    "Azure AI Speech"
+   ],
+   [
+    "🔑",
+    "Azure Key Vault"
+   ],
+   [
+    "🔐",
+    "Microsoft Entra ID"
+   ],
+   [
+    "📈",
+    "Azure Monitor"
+   ],
+   [
+    "🔎",
+    "Application Insights"
+   ],
+   [
+    "📝",
+    "Log Analytics"
+   ],
+   [
+    "🛡️",
+    "Microsoft Defender for Cloud"
+   ],
+   [
+    "⚙️",
+    "Azure DevOps"
+   ],
+   [
+    "🔧",
+    "Azure Pipelines"
+   ],
+   [
+    "🖧",
+    "Azure Virtual Network"
+   ],
+   [
+    "🛡️",
+    "Azure Firewall"
+   ],
+   [
+    "🔌",
+    "Azure VPN Gateway"
+   ],
+   [
+    "📋",
+    "Azure Policy"
+   ],
+   [
+    "⏱️",
+    "Azure Logic Apps"
+   ],
+   [
+    "📚",
+    "Microsoft Fabric"
+   ]
+  ]
+ ],
+ [
+  "Microsoft 365 & Enterprise",
+  [
+   [
+    "🪟",
+    "Microsoft 365"
+   ],
+   [
+    "📧",
+    "Exchange Online"
+   ],
+   [
+    "📬",
+    "Exchange Server"
+   ],
+   [
+    "📩",
+    "Outlook"
+   ],
+   [
+    "📄",
+    "SharePoint"
+   ],
+   [
+    "☁️",
+    "OneDrive"
+   ],
+   [
+    "💬",
+    "Microsoft Teams"
+   ],
+   [
+    "🔌",
+    "Microsoft Graph API"
+   ],
+   [
+    "📊",
+    "Power BI"
+   ],
+   [
+    "⚙️",
+    "Power Automate"
+   ],
+   [
+    "📱",
+    "Power Apps"
+   ],
+   [
+    "💼",
+    "Dynamics 365"
+   ],
+   [
+    "🛡️",
+    "Microsoft Sentinel"
+   ],
+   [
+    "🔐",
+    "Active Directory"
+   ],
+   [
+    "🖥️",
+    "Windows Server"
+   ],
+   [
+    "🗄️",
+    "Microsoft SQL Server"
+   ],
+   [
+    "🖥️",
+    "IIS"
+   ],
+   [
+    "🧩",
+    ".NET"
+   ],
+   [
+    "💻",
+    "ASP.NET Core"
+   ],
+   [
+    "🧾",
+    "Task Scheduler"
+   ],
+   [
+    "🔧",
+    "PowerShell"
+   ],
+   [
+    "🛡️",
+    "Microsoft Defender for Endpoint"
+   ],
+   [
+    "📱",
+    "Microsoft Intune"
+   ],
+   [
+    "🔒",
+    "Microsoft Purview"
+   ]
+  ]
+ ],
+ [
+  "AWS",
+  [
+   [
+    "☁️",
+    "AWS"
+   ],
+   [
+    "🖥️",
+    "Amazon EC2"
+   ],
+   [
+    "🪣",
+    "Amazon S3"
+   ],
+   [
+    "⚡",
+    "AWS Lambda"
+   ],
+   [
+    "☸️",
+    "Amazon EKS"
+   ],
+   [
+    "🐳",
+    "Amazon ECS"
+   ],
+   [
+    "📦",
+    "Amazon ECR"
+   ],
+   [
+    "🗄️",
+    "Amazon RDS"
+   ],
+   [
+    "🗄️",
+    "DynamoDB"
+   ],
+   [
+    "📨",
+    "Amazon SQS"
+   ],
+   [
+    "🔔",
+    "Amazon SNS"
+   ],
+   [
+    "🌊",
+    "Amazon Kinesis"
+   ],
+   [
+    "🔌",
+    "Amazon API Gateway"
+   ],
+   [
+    "⚖️",
+    "Elastic Load Balancing"
+   ],
+   [
+    "🌐",
+    "CloudFront"
+   ],
+   [
+    "🔐",
+    "AWS IAM"
+   ],
+   [
+    "🔑",
+    "AWS Secrets Manager"
+   ],
+   [
+    "📊",
+    "Amazon CloudWatch"
+   ],
+   [
+    "🛡️",
+    "AWS WAF"
+   ],
+   [
+    "📡",
+    "Amazon Route 53"
+   ],
+   [
+    "📊",
+    "Amazon Redshift"
+   ],
+   [
+    "🤖",
+    "Amazon Bedrock"
+   ],
+   [
+    "🧠",
+    "Amazon SageMaker"
+   ],
+   [
+    "🔴",
+    "Amazon ElastiCache"
+   ],
+   [
+    "🖧",
+    "Amazon VPC"
+   ]
+  ]
+ ],
+ [
+  "CI/CD & Containers",
+  [
+   [
+    "🦊",
+    "GitLab"
+   ],
+   [
+    "🏃",
+    "GitLab Runner"
+   ],
+   [
+    "🐙",
+    "GitHub"
+   ],
+   [
+    "⚙️",
+    "GitHub Actions"
+   ],
+   [
+    "⚙️",
+    "Jenkins"
+   ],
+   [
+    "🐳",
+    "Docker"
+   ],
+   [
+    "☸️",
+    "Kubernetes"
+   ],
+   [
+    "📦",
+    "Container Registry"
+   ],
+   [
+    "📦",
+    "Registry"
+   ],
+   [
+    "🔧",
+    "Terraform"
+   ],
+   [
+    "🛠️",
+    "Ansible"
+   ],
+   [
+    "🚢",
+    "Helm"
+   ],
+   [
+    "🔄",
+    "Argo CD"
+   ],
+   [
+    "🖧",
+    "Nginx"
+   ],
+   [
+    "🔀",
+    "Traefik"
+   ]
+  ]
+ ],
+ [
+  "Observability",
+  [
+   [
+    "📊",
+    "Grafana"
+   ],
+   [
+    "🔥",
+    "Prometheus"
+   ],
+   [
+    "📝",
+    "Loki"
+   ],
+   [
+    "🔎",
+    "OpenTelemetry"
+   ],
+   [
+    "🔔",
+    "Alertmanager"
+   ],
+   [
+    "📈",
+    "Matomo"
+   ],
+   [
+    "🔍",
+    "Elasticsearch"
+   ],
+   [
+    "📊",
+    "Kibana"
+   ],
+   [
+    "🔎",
+    "Jaeger"
+   ],
+   [
+    "📝",
+    "Fluent Bit"
+   ],
+   [
+    "📉",
+    "Sentry"
+   ],
+   [
+    "📊",
+    "Datadog"
+   ]
+  ]
+ ],
+ [
+  "Data & Streaming",
+  [
+   [
+    "🔴",
+    "Redis"
+   ],
+   [
+    "🐘",
+    "PostgreSQL"
+   ],
+   [
+    "🐬",
+    "MySQL"
+   ],
+   [
+    "🍃",
+    "MongoDB"
+   ],
+   [
+    "🦆",
+    "DuckDB"
+   ],
+   [
+    "🗄️",
+    "SQL Server Express"
+   ],
+   [
+    "⚡",
+    "Apache Kafka"
+   ],
+   [
+    "🐇",
+    "RabbitMQ"
+   ],
+   [
+    "🔥",
+    "Apache Spark"
+   ],
+   [
+    "🌬️",
+    "Apache Airflow"
+   ],
+   [
+    "📚",
+    "Data Warehouse"
+   ],
+   [
+    "🪣",
+    "Data Lake"
+   ],
+   [
+    "📄",
+    "CSV"
+   ],
+   [
+    "📄",
+    "Parquet"
+   ],
+   [
+    "🔄",
+    "ETL Pipeline"
+   ],
+   [
+    "📊",
+    "Data Dashboard"
+   ]
+  ]
+ ],
+ [
+  "Application Frameworks",
+  [
+   [
+    "🐍",
+    "Python"
+   ],
+   [
+    "⚡",
+    "FastAPI"
+   ],
+   [
+    "🌐",
+    "Django"
+   ],
+   [
+    "🧪",
+    "Flask"
+   ],
+   [
+    "☕",
+    "Java"
+   ],
+   [
+    "🌱",
+    "Spring Boot"
+   ],
+   [
+    "💻",
+    "C#"
+   ],
+   [
+    "🟩",
+    "Node.js"
+   ],
+   [
+    "⚛️",
+    "React"
+   ],
+   [
+    "▲",
+    "Next.js"
+   ],
+   [
+    "🐹",
+    "Go"
+   ],
+   [
+    "🦀",
+    "Rust"
+   ],
+   [
+    "🌐",
+    "WebSocket"
+   ],
+   [
+    "🔗",
+    "gRPC"
+   ],
+   [
+    "📃",
+    "OpenAPI"
+   ]
+  ]
+ ]
+];
+const lookup=Object.fromEntries(catalog.flatMap(g=>g[1]).map(([icon,label])=>[label,icon]));
+const colors=['#ffffff','#e8f1ff','#e8f8ee','#fff3df','#f2eaff','#ffe9ec','#e3f6f5'];
+let doc={title:'DevOps architecture',nodes:[],edges:[]},selected=null,mode='select',source=null,zoom=1,undoStack=[],redoStack=[],drag=null,dialogMode='ai',imageTarget=null;
+const board=$('board'),view=$('view');
+function uid(){return 'n'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2)).replaceAll('-','')}
+function escapeXML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]))}
+function svg(tag,attrs={},str){const e=document.createElementNS(SVG,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(str!==undefined)e.textContent=str;return e}
+function clone(){return JSON.stringify(doc)}
+function saveLocal(){try{localStorage.setItem('architecture-studio-v1',clone())}catch{}}
+function checkpoint(){undoStack.push(clone());if(undoStack.length>60)undoStack.shift();redoStack=[];syncButtons()}
+function change(fn){checkpoint();fn();render();saveLocal()}
+function syncButtons(){$('undo').disabled=!undoStack.length;$('redo').disabled=!redoStack.length;$('delete').disabled=!selected}
+function toast(msg){const el=$('toast');el.textContent=msg;el.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display='none',2500)}
+function setMode(m){mode=m;source=null;$('selectMode').classList.toggle('active',m==='select');$('connectMode').classList.toggle('active',m==='connect');board.classList.toggle('connecting',m==='connect');$('status').textContent=m==='connect'?'Click the source node, then the destination node.':'Select a component to edit.'}
+function select(kind,id){selected=id?{kind,id}:null;render()}
+function getSelected(){return selected?(selected.kind==='node'?doc.nodes:doc.edges).find(x=>x.id===selected.id):null}
+function add(label,icon,x,y,image){const id=uid();const p=pointOrDefault(x,y);change(()=>{doc.nodes.push({id,label,icon,x:Math.round(p.x),y:Math.round(p.y),color:'#ffffff',...(image?{image}:{})});selected={kind:'node',id}})}
+function pointOrDefault(x,y){if(Number.isFinite(x)&&Number.isFinite(y))return {x:Math.max(4,Math.min(W-NW-4,x)),y:Math.max(4,Math.min(H-NH-4,y))};let a={x:view.scrollLeft/zoom+35,y:view.scrollTop/zoom+45};for(let k=0;k<20;k++){if(!doc.nodes.some(n=>Math.abs(n.x-a.x)<NW&&Math.abs(n.y-a.y)<NH))break;a.x+=42;a.y+=35;}return {x:Math.min(W-NW-4,a.x),y:Math.min(H-NH-4,a.y)}}
+function coords(e){const r=board.getBoundingClientRect();return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+function nodeCenter(n){return [n.x+NW/2,n.y+NH/2]}
+function endpoints(a,b){const [ax,ay]=nodeCenter(a),[bx,by]=nodeCenter(b);const dx=bx-ax,dy=by-ay;if(!dx&&!dy)return [ax,ay,bx,by];const t=1/Math.max(Math.abs(dx)/(NW/2),Math.abs(dy)/(NH/2));return [ax+dx*t,ay+dy*t,bx-dx*t,by-dy*t]}
+function renderDiagram(){const en=$('edges'),nn=$('nodes');en.replaceChildren();nn.replaceChildren();for(const e of doc.edges){const a=doc.nodes.find(n=>n.id===e.from),b=doc.nodes.find(n=>n.id===e.to);if(!a||!b)continue;const [x1,y1,x2,y2]=endpoints(a,b);const d='M '+x1+' '+y1+' L '+x2+' '+y2;const g=svg('g',{class:'edge'+(selected?.kind==='edge'&&selected.id===e.id?' selected':''),'data-edge':e.id});const p=svg('path',{d,class:'visible'});if(e.style==='dashed')p.setAttribute('stroke-dasharray','7 5');g.append(p,svg('path',{d,class:'hit'}));if(e.label)g.append(svg('text',{x:(x1+x2)/2,y:(y1+y2)/2-8,'text-anchor':'middle',class:'edge-label'},e.label));en.append(g)}
+for(const n of doc.nodes){const g=svg('g',{class:'node'+(selected?.kind==='node'&&selected.id===n.id?' selected':''),transform:'translate('+n.x+' '+n.y+')','data-node':n.id});const bg=svg('rect',{width:NW,height:NH,rx:12,class:'nodebg'});bg.style.fill=n.color||'#fff';g.append(bg);
+if(n.image){const im=svg('image',{href:n.image,x:NW/2-17,y:10,width:34,height:34,preserveAspectRatio:'xMidYMid meet'});g.append(im)}else{g.append(svg('text',{x:NW/2,y:36,'text-anchor':'middle','font-size':28},n.icon||'◈'))}
+const label=String(n.label||'Node');const lines=[];let remaining=label;while(remaining.length>20&&lines.length<1){let cut=remaining.lastIndexOf(' ',20);if(cut<8)cut=20;lines.push(remaining.slice(0,cut));remaining=remaining.slice(cut).trim()}lines.push(remaining.length>22?remaining.slice(0,21)+'…':remaining);lines.forEach((l,i)=>g.append(svg('text',{x:NW/2,y:lines.length===1?63:56+i*15,'text-anchor':'middle','font-size':13,'font-weight':600},l)));g.append(svg('title',{},n.label+(n.description?' — '+n.description:'')));nn.append(g)}}
+function renderProps(){const p=$('properties'),s=getSelected();p.replaceChildren();if(!s){p.innerHTML='<div class="props-empty">Select a node or connection to edit its name, colour or edge label.</div>';return}
+const append=(tag,txt,cl)=>{let e=document.createElement(tag);if(txt)e.textContent=txt;if(cl)e.className=cl;p.append(e);return e};
+const field=(label,key,kind='input',options=[])=>{const l=append('label',label,'field'),e=document.createElement(kind);if(kind==='select')options.forEach(([value,name])=>{const op=document.createElement('option');op.value=value;op.textContent=name;e.append(op)});e.value=s[key]||'';e.addEventListener('change',()=>change(()=>{s[key]=e.value}));l.append(e)};
+if(selected.kind==='node'){append('div',(s.icon||'◈')+'  '+s.label,'kind');field('Name','label');field('Icon (emoji)','icon');field('Description','description','textarea');append('h3','Node colour');const row=append('div','','swatches');for(const c of colors){const b=document.createElement('button');b.className='swatch'+(s.color===c?' active':'');b.style.background=c;b.setAttribute('aria-label','Colour '+c);b.onclick=()=>change(()=>s.color=c);row.append(b)}const btn=append('button','Change image / logo');btn.onclick=()=>{imageTarget=s.id;$('fileImage').click()};if(s.image){const rm=append('button','Remove logo');rm.onclick=()=>change(()=>delete s.image)}const dup=append('button','Duplicate node');dup.onclick=()=>{const p=pointOrDefault(s.x+30,s.y+30);change(()=>{const n={...s,id:uid(),...p};doc.nodes.push(n);selected={kind:'node',id:n.id}})}}
+else{append('div','Connection','kind');field('Edge label','label');field('Line style','style','select',[['solid','Solid'],['dashed','Dashed']]);const rev=append('button','Reverse direction');rev.onclick=()=>change(()=>[s.from,s.to]=[s.to,s.from]);append('p','Arrows represent the direction of data flow between nodes.','hint')}
+}
+function render(){renderDiagram();renderProps();$('projectName').value=doc.title;$('count').textContent=doc.nodes.length+' nodes · '+doc.edges.length+' connections';syncButtons()}
+function connect(id){if(!source){source=id;selected={kind:'node',id};render();$('status').textContent='Now click the destination node.';return}if(source===id){source=null;select(null,null);$('status').textContent='Select the source node again.';return}if(doc.edges.some(e=>e.from===source&&e.to===id)){toast('These nodes are already connected.');source=null;return}const from=source;source=null;change(()=>{const e={id:uid(),from,to:id,label:'',style:'solid'};doc.edges.push(e);selected={kind:'edge',id:e.id}});$('status').textContent='Connection created. Click the next source node.'}
+board.addEventListener('pointerdown',e=>{if(e.button!==0)return;const n=e.target.closest('[data-node]'),ed=e.target.closest('[data-edge]');if(n){const id=n.dataset.node; if(mode==='connect'){connect(id);return}selected={kind:'node',id};const obj=doc.nodes.find(n=>n.id===id),p=coords(e);drag={id,start:p,x:obj.x,y:obj.y,before:clone(),changed:false};board.setPointerCapture(e.pointerId);render();}else if(ed&&mode==='select'){select('edge',ed.dataset.edge)}else{source=null;select(null,null)}});
+board.addEventListener('pointermove',e=>{if(!drag)return;const p=coords(e),n=doc.nodes.find(n=>n.id===drag.id);if(!n)return;const dx=p.x-drag.start.x,dy=p.y-drag.start.y;if(!drag.changed&&Math.abs(dx)+Math.abs(dy)<5)return;drag.changed=true;n.x=Math.max(0,Math.min(W-NW,Math.round(drag.x+dx)));n.y=Math.max(0,Math.min(H-NH,Math.round(drag.y+dy)));renderDiagram()});
+function endDrag(){if(drag?.changed){undoStack.push(drag.before);redoStack=[];saveLocal()}drag=null;render()}
+board.addEventListener('pointerup',()=>{if(drag)endDrag()});board.addEventListener('pointercancel',()=>{if(drag)endDrag()});
+board.addEventListener('dblclick',e=>{if(e.target.closest('[data-node]')){$('properties').querySelector('input')?.focus();$('properties').querySelector('input')?.select()}});
+board.addEventListener('dragover',e=>e.preventDefault());board.addEventListener('drop',e=>{e.preventDefault();const raw=e.dataTransfer.getData('application/arch-node');if(raw){try{const [icon,name]=JSON.parse(raw),p=coords(e);add(name,icon,p.x-NW/2,p.y-NH/2)}catch{}}else if(e.dataTransfer.files[0]?.type.startsWith('image/')){const p=coords(e);readImage(e.dataTransfer.files[0],null,p)}});
+const expandedCategories=new Set(['Core Infrastructure','AI & Agents','Voice & Messaging','Banking & Payments']);
+function palette(){
+ const q=$('search').value.toLowerCase().trim();$('palette').replaceChildren();
+ let count=0;
+ for(const [name,list] of catalog){
+  const filtered=list.filter(([,n])=>n.toLowerCase().includes(q)||name.toLowerCase().includes(q));if(!filtered.length)continue;
+  count+=filtered.length;
+  const group=document.createElement('details');group.className='category';group.open=Boolean(q)||expandedCategories.has(name);
+  group.addEventListener('toggle',()=>{if(!q){if(group.open)expandedCategories.add(name);else expandedCategories.delete(name)}});
+  const summary=document.createElement('summary'),label=document.createElement('span'),num=document.createElement('small');label.textContent=name;num.textContent=filtered.length;summary.append(label,num);group.append(summary);
+  const g=document.createElement('div');g.className='palette-group';
+  for(const [icon,label] of filtered){const b=document.createElement('button');b.className='tile';b.draggable=true;b.title=label;const i=document.createElement('span');i.className='ico';i.textContent=icon;const l=document.createElement('span');l.textContent=label;b.append(i,l);b.onclick=()=>add(label,icon);b.addEventListener('dragstart',e=>e.dataTransfer.setData('application/arch-node',JSON.stringify([icon,label])));g.append(b)}
+  group.append(g);$('palette').append(group)
+ }
+ if(!count){const message=document.createElement('p');message.className='hint';message.textContent='No matching components. Try a different search or create a custom node.';$('palette').append(message)}
+}
+function template(kind){const defs=kind==='devops'?{title:'DevOps architecture',nodes:[['user','Developer','👤',70,110],['git','GitLab','🦊',300,110],['runner','GitLab Runner','🏃',530,110],['reg','Registry','📦',760,110],['k8s','Kubernetes','☸️',990,110],['docker','Docker','🐳',530,320],['prom','Prometheus','🔥',990,320],['graf','Grafana','📊',990,520]],edges:[['user','git','git push'],['git','runner','CI job'],['runner','reg','push image'],['reg','k8s','pull image'],['runner','docker','build'],['k8s','prom','scraped metrics'],['prom','graf','query results']]}:kind==='web'?{title:'Web service architecture',nodes:[['user','User','👤',80,130],['web','Web','🌐',310,130],['lb','Load Balancer','⚖️',540,130],['api','Server','🖥️',770,130],['db','PostgreSQL','🐘',1040,60],['cache','Redis','🔴',1040,220],['queue','Queue','📨',770,340],['object','Storage','📦',1040,380]],edges:[['user','web','HTTPS'],['web','lb','request'],['lb','api','route'],['api','db','SQL'],['api','cache','cache'],['api','queue','publish'],['api','object','read/write']]}:kind==='voice'?{"title":"AI voice banking · conceptual architecture","nodes":[["caller","Customer","👤",50,100],["twilio","Twilio Voice","☎️",260,100],["grok","Grok AI Agent","🤖",470,100],["api","FastAPI Tool Server","⚡",680,100],["verify","Member Verification","🔍",910,35],["card","Card Blocking API","🚫",910,180],["tcs","TCS BaNCS","🏦",1150,35],["enfuce","Enfuce","💳",1150,180],["audit","Audit Log","🧾",680,310],["grafana","Grafana","📊",910,310]],"edges":[["caller","twilio","voice call"],["twilio","grok","audio stream"],["grok","api","tool calls"],["api","verify","verify identity"],["api","card","request block"],["verify","tcs","lookup"],["card","enfuce","card action"],["api","audit","events"],["audit","grafana","monitor"]]}:kind==='gcp'?{"title":"GCP analytics architecture","nodes":[["source","Event Source","📨",50,110],["pubsub","Pub/Sub","📨",265,110],["dataflow","Dataflow","🌊",480,110],["bq","BigQuery","📊",700,110],["looker","Looker","📚",940,110],["storage","Cloud Storage","🪣",480,320],["vertex","Vertex AI","🤖",940,320],["monitor","Cloud Monitoring","📈",700,520]],"edges":[["source","pubsub","publish"],["pubsub","dataflow","stream"],["dataflow","bq","load"],["dataflow","storage","archive"],["bq","looker","analytics"],["bq","vertex","training data"],["dataflow","monitor","metrics"]]}:kind==='microsoft'?{"title":"Microsoft enterprise architecture","nodes":[["u","User","👤",50,100],["entra","Microsoft Entra ID","🔐",50,315],["web","Azure App Service","🌐",265,100],["apim","Azure API Management","🔌",480,100],["function","Azure Functions","⚡",700,100],["sql","Azure SQL Database","🗄️",940,35],["blob","Azure Blob Storage","📦",940,180],["graph","Microsoft Graph API","🔌",480,315],["exchange","Exchange Online","📧",700,315],["monitor","Azure Monitor","📈",940,390]],"edges":[["u","web","HTTPS"],["u","entra","sign in"],["web","apim","API request"],["apim","function","route"],["function","sql","SQL"],["function","blob","files"],["web","graph","Graph API"],["graph","exchange","mail data"],["function","monitor","telemetry"]]}:{title:'Untitled architecture',nodes:[],edges:[]};return {title:defs.title,nodes:defs.nodes.map(([id,label,icon,x,y])=>({id,label,icon,x,y,color:label==='Kubernetes'?'#e8f1ff':label==='Grafana'?'#fff3df':'#ffffff'})),edges:defs.edges.map(([from,to,label],i)=>({id:'e'+i,from,to,label,style:'solid'}))}}
+function normalize(obj){if(!obj||!Array.isArray(obj.nodes)||!Array.isArray(obj.edges))throw Error('The nodes and edges arrays are required.');if(obj.nodes.length>250||obj.edges.length>500)throw Error('Maximum: 250 nodes and 500 connections.');const ids=new Set();const nodes=obj.nodes.map((n,i)=>{const id=String(n.id??'n'+i);if(ids.has(id))throw Error('Duplicate node ID: '+id);ids.add(id);const label=String(n.label??n.name??'Node').slice(0,100);return {id,label,icon:String(n.icon||lookup[label]||'◈').slice(0,30),x:Math.max(0,Math.min(W-NW,Number.isFinite(+n.x)?+n.x:40+(i%6)*210)),y:Math.max(0,Math.min(H-NH,Number.isFinite(+n.y)?+n.y:50+Math.floor(i/6)*120)),color:/^#[0-9a-f]{6}$/i.test(n.color||'')?n.color:'#ffffff',description:String(n.description||'').slice(0,1000),...(typeof n.image==='string'&&/^data:image\/(png|jpeg|gif|webp);base64,/i.test(n.image)?{image:n.image}:{})}});const eids=new Set();const edges=obj.edges.map((e,i)=>{const from=String(e.from??e.source),to=String(e.to??e.target);if(!ids.has(from)||!ids.has(to)||from===to)throw Error('Invalid connection: '+from+' → '+to);const id=String(e.id??'e'+i);if(eids.has(id))throw Error('Duplicate edge ID: '+id);eids.add(id);return {id,from,to,label:String(e.label||'').slice(0,100),style:e.style==='dashed'?'dashed':'solid'}});return {title:String(obj.title||'Imported architecture').slice(0,100),nodes,edges}}
+function load(obj){const parsed=normalize(obj);change(()=>{doc=parsed;selected=null;source=null});fit();toast('Diagram imported.')}
+function download(content,name,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function basename(){return (doc.title||'architecture').replace(/[^a-zA-Z0-9_-]+/g,'_')}
+async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('Copied.')}catch{const el=document.createElement('textarea');el.value=txt;document.body.append(el);el.select();const ok=document.execCommand('copy');el.remove();toast(ok?'Copied.':'Copy failed. Select the text and copy it manually.')} }
+function readImage(file,target,p){if(!file||!/^image\/(png|jpeg|gif|webp)$/.test(file.type)){toast('Use a PNG, JPG, GIF or WebP image.');return}if(file.size>2*1024*1024){toast('Use an image under 2 MB.');return}const reader=new FileReader();reader.onload=()=>{if(target){const n=doc.nodes.find(n=>n.id===target);if(n)change(()=>n.image=reader.result)}else add(file.name?.replace(/\.[^.]+$/,'')||'Custom logo','🖼️',p?.x,p?.y,reader.result)};reader.readAsDataURL(file)}
+function exportSVG(){const cp=board.cloneNode(true);cp.removeAttribute('id');cp.removeAttribute('class');cp.removeAttribute('style');cp.setAttribute('xmlns',SVG);const ns=doc.nodes;if(ns.length){const x=Math.max(0,Math.min(...ns.map(n=>n.x))-35),y=Math.max(0,Math.min(...ns.map(n=>n.y))-35),w=Math.min(W-x,Math.max(...ns.map(n=>n.x+NW))-x+35),h=Math.min(H-y,Math.max(...ns.map(n=>n.y+NH))-y+35);cp.setAttribute('viewBox',[x,y,w,h].join(' '));cp.setAttribute('width',w);cp.setAttribute('height',h);const bg=svg('rect',{x,y,width:w,height:h,fill:'#f7f9fc'});cp.insertBefore(bg,cp.querySelector('#edges'))}const style=svg('style',{},'.nodebg{stroke:#b9c7d5;stroke-width:1.4;filter:url(#shadow)} text{font-family:Arial,sans-serif;fill:#24374a}.visible{fill:none;stroke:#677e93;stroke-width:2;marker-end:url(#arrow)} .edge-label{font-size:12px;paint-order:stroke;stroke:#f7f9fc;stroke-width:6px;stroke-linejoin:round;fill:#42576b}');cp.prepend(style);cp.querySelectorAll('.hit').forEach(e=>e.remove());cp.querySelectorAll('.selected').forEach(e=>e.classList.remove('selected'));return {data:new XMLSerializer().serializeToString(cp),width:+cp.getAttribute('width'),height:+cp.getAttribute('height')}}
+function setZoom(z){zoom=Math.max(.25,Math.min(2,z));board.style.width=W*zoom+'px';board.style.height=H*zoom+'px';$('artboard').style.width=W*zoom+'px';$('artboard').style.height=H*zoom+'px';$('zoomLabel').textContent=Math.round(zoom*100)+'%'}
+function fit(){if(!doc.nodes.length){setZoom(Math.min(1,view.clientWidth/W));return}const maxX=Math.max(...doc.nodes.map(n=>n.x+NW))+30,maxY=Math.max(...doc.nodes.map(n=>n.y+NH))+30;setZoom(Math.min(1,view.clientWidth/maxX,view.clientHeight/maxY));view.scrollTo(0,0)}
+function mermaid(){const safe=s=>String(s).replace(/[\r\n]/g,' ').replace(/"/g,'&quot;').replace(/[<>]/g,'');const ids=new Map(doc.nodes.map((n,i)=>[n.id,'N'+i]));return ['flowchart LR',...doc.nodes.map(n=>'  '+ids.get(n.id)+'["'+safe(n.label)+'"]'),...doc.edges.map(e=>'  '+ids.get(e.from)+(e.style==='dashed'?' -.-> ':' --> ')+(e.label?'|"'+safe(e.label).replace(/\|/g,'/')+'"| ':'')+ids.get(e.to))].join('\n')}
+const promptText='You are a software architect. Generate only valid JSON for Architecture Studio using this schema: {"title":"Architecture","nodes":[{"id":"n1","label":"GitLab","icon":"🦊","x":70,"y":110,"color":"#ffffff"},{"id":"n2","label":"GitLab Runner","icon":"🏃","x":300,"y":110,"color":"#ffffff"}],"edges":[{"from":"n1","to":"n2","label":"CI job","style":"solid"}]}. Include both endpoint nodes. Node IDs must be unique. Use x=0..1274 and y=0..814, leave about 200px between nodes horizontally and 130px vertically. Nodes are 166x86. Use style "solid" or "dashed". Use descriptive labels and correct arrow directions. Return pure JSON only. My architecture: ';
+function showDialog(m){dialogMode=m;$('dialogTitle').textContent=m==='ai'?'Import ChatGPT / Claude JSON':'Export Mermaid';$('dialogDesc').textContent=m==='ai'?'Copy the AI prompt, describe your architecture to ChatGPT or Claude, and paste the generated JSON below to create an editable diagram.':'Copy the code below into a Mermaid-compatible document.';$('dialogText').value=m==='ai'?'':mermaid();$('dialogText').readOnly=m!=='ai';$('promptCopy').hidden=m!=='ai';$('applyDialog').hidden=m!=='ai';$('dialogCopy').hidden=m==='ai';$('error').textContent='';$('dialog').showModal()}
+function removeSelected(){if(!getSelected())return;change(()=>{if(selected.kind==='node'){doc.nodes=doc.nodes.filter(n=>n.id!==selected.id);doc.edges=doc.edges.filter(e=>e.from!==selected.id&&e.to!==selected.id)}else doc.edges=doc.edges.filter(e=>e.id!==selected.id);selected=null;source=null})}
+$('selectMode').onclick=()=>setMode('select');$('connectMode').onclick=()=>setMode('connect');$('delete').onclick=removeSelected;
+$('undo').onclick=()=>{if(!undoStack.length)return;redoStack.push(clone());doc=JSON.parse(undoStack.pop());selected=null;render();saveLocal()};$('redo').onclick=()=>{if(!redoStack.length)return;undoStack.push(clone());doc=JSON.parse(redoStack.pop());selected=null;render();saveLocal()};
+$('projectName').onchange=e=>change(()=>doc.title=e.target.value||'Untitled architecture');$('search').oninput=palette;
+$('plus').onclick=()=>setZoom(zoom+.15);$('minus').onclick=()=>setZoom(zoom-.15);$('fit').onclick=fit;
+$('custom').onclick=()=>add('New component','◈');$('imageNew').onclick=()=>{imageTarget=null;$('fileImage').click()};$('fileImage').onchange=e=>{readImage(e.target.files[0],imageTarget);e.target.value=''};
+$('open').onclick=()=>$('fileJSON').click();$('fileJSON').onchange=async e=>{try{if(e.target.files[0])load(JSON.parse(await e.target.files[0].text()))}catch(ex){toast('JSON error: '+ex.message)}e.target.value=''};
+$('save').onclick=()=>download(JSON.stringify(doc,null,2),basename()+'.json','application/json');
+$('svgExport').onclick=()=>download(exportSVG().data,basename()+'.svg','image/svg+xml');
+$('pngExport').onclick=()=>{const {data,width,height}=exportSVG();const url=URL.createObjectURL(new Blob([data],{type:'image/svg+xml'}));const im=new Image();im.onload=()=>{try{const canvas=document.createElement('canvas');canvas.width=width*2;canvas.height=height*2;const ctx=canvas.getContext('2d');ctx.fillStyle='#f7f9fc';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width,canvas.height);canvas.toBlob(blob=>{if(blob){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=basename()+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}else toast('PNG export failed.')})}catch{toast('PNG export failed. Try SVG instead.')}finally{URL.revokeObjectURL(url)}};im.onerror=()=>{URL.revokeObjectURL(url);toast('PNG export failed. Try SVG instead.')};im.src=url};
+$('ai').onclick=()=>showDialog('ai');$('mermaid').onclick=()=>showDialog('mermaid');$('promptCopy').onclick=()=>copy(promptText);$('dialogCopy').onclick=()=>copy($('dialogText').value);$('closeDialog').onclick=()=>$('dialog').close();$('applyDialog').onclick=()=>{try{const text=$('dialogText').value.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');load(JSON.parse(text));$('dialog').close()}catch(ex){$('error').textContent=ex.message}};
+document.querySelectorAll('[data-template]').forEach(b=>b.onclick=()=>{if(doc.nodes.length&&!confirm('Replace the current diagram with this template? You can undo this action.'))return;change(()=>{doc=template(b.dataset.template);selected=null});fit()});
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)||$('dialog').open)return;const k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();removeSelected()}else if(k==='v'&&!e.ctrlKey&&!e.metaKey)setMode('select');else if(k==='c'&&!e.ctrlKey&&!e.metaKey)setMode('connect');else if(e.key==='Escape'){setMode('select');select(null,null)}});
+document.addEventListener('paste',e=>{if(['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)||$('dialog').open)return;const item=[...e.clipboardData.items].find(i=>i.kind==='file'&&i.type.startsWith('image/'));if(item){e.preventDefault();readImage(item.getAsFile(),selected?.kind==='node'?selected.id:null)}});
+try{const saved=localStorage.getItem('architecture-studio-v1');doc=saved?normalize(JSON.parse(saved)):template('devops')}catch{doc=template('devops')}
+palette();render();requestAnimationFrame(fit);
+</script>
+</body></html>
